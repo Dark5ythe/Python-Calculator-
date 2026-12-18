@@ -32,8 +32,28 @@ color_white = "#FFFFFF"
 window = tkinter.Tk() #creates window
 window.title("Calculator")
 window.resizable(False, False)
+
+frame = tkinter.Frame(window)
+label = tkinter.Label(frame , text = "0" , font=("Arial" , 45) , background=color_black, foreground=color_white)
+
+frame.pack()
+label.grid(row= 0 , column=0)
+
+
+for row in range(row_count):
+    for column in range(coloum_count):
+        value = button_values[row][column]
+        button = tkinter.Button(frame , text= value , font=("Arial" , 30) ,width =coloum_count-1 , height = 1,
+                                command = lambda value = value:button_clicked())
+        button.grid(row = row+1 , column = column)
+
+def button_clicked(value):
+    pass
+
+        
 window.mainloop()
 
 
 
 
+ 
