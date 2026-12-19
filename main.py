@@ -45,7 +45,8 @@ for row in range(row_count):
         value = button_values[row][column]
         button = tkinter.Button(frame , text= value , font=("Arial" , 30) ,width =coloum_count-1 , height = 1,
                                 command = lambda value = value:button_clicked())
-
+        
+        # Adding colors
         if value in top_symbols:
             button.config(foreground=color_black , background= color_dark_gray)
         elif value in right_symbols:
@@ -57,9 +58,21 @@ for row in range(row_count):
 def button_clicked(value):
     pass
 
-# adding colors 
+# centering windows
+window.update()
+window_width = window.winfo_depth()
+window_height = window.winfo_height()
+screen_width = window.winfo_screenwidth()
+screen_height = window.winfo_screenheight()
 
-        
+
+window_x = int((screen_width/2) - (window_width/2))
+window_y = int((screen_width/2) - (window_height/2))
+
+# format of window centering 
+
+window.geometry(f"{window_width} x {window_height}+{window_x}+{window_y}")
+
 window.mainloop()
 
 
